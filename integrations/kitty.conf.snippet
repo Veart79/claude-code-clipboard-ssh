@@ -1,0 +1,10 @@
+# Add these lines to your kitty.conf.
+#
+# Remote control has to be enabled for `kitty @ send-text` to work; kitty
+# automatically exports KITTY_LISTEN_ON for shells started inside it, so no
+# extra socket configuration is needed for this same-instance use case.
+allow_remote_control yes
+
+# ctrl+shift+v runs remote-paste.sh and types its result (the remote file
+# path) into the currently focused window, exactly as if you had pasted it.
+map ctrl+shift+v launch --type=background sh -c '/opt/scripts/remote-paste.sh | kitty @ send-text --stdin --match=state:focused'
